@@ -77,7 +77,15 @@ fn sum_odd_squares(xs: &[i32]) -> i32 {
 /// Word frequency, case-insensitive. Return the top `n`, sorted by count desc, then word asc.
 /// Hints: `to_lowercase()`, HashMap entry, `into_iter().collect::<Vec<_>>()`, `sort_by(|a, b| ...)`, `.cmp()`, `.then()`.
 fn top_words(text: &str, n: usize) -> Vec<(String, usize)> {
-    todo!()
+    let mut counts: HashMap<String, usize> = HashMap::new();
+    let text: String = text.to_string().to_lowercase();
+    for w in text.split_whitespace() {
+        *counts.entry(w.to_string()).or_insert(0) += 1
+    }
+    let mut ans: Vec<(String, usize)> = counts.into_iter().collect();
+    ans.sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(&b.0)));
+    ans.truncate(n);
+    ans
 }
 
 #[cfg(test)]
