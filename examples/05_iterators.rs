@@ -71,7 +71,7 @@ fn main() {
 
 /// Sum of squares of the odd numbers.
 fn sum_odd_squares(xs: &[i32]) -> i32 {
-    todo!()
+    xs.iter().filter(|x| *x % 2 != 0).map(|x| x * x).sum()
 }
 
 /// Word frequency, case-insensitive. Return the top `n`, sorted by count desc, then word asc.
