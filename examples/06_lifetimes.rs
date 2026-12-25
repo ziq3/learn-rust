@@ -89,11 +89,12 @@ struct Words<'a> {
 
 impl<'a> Words<'a> {
     fn new(text: &'a str) -> Self {
-        todo!() // split_whitespace
+        let words = text.split_whitespace().collect();
+        Self { words }
     }
     /// Note the return type: `&'a str`, not `&str`. See the test for why that matters.
     fn longest(&self) -> Option<&'a str> {
-        todo!()
+        self.words.iter().max_by_key(|&x| x.len()).copied()
     }
 }
 
