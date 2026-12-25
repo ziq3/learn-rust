@@ -76,6 +76,7 @@ fn main() {
 fn split_kv(line: &str) -> Option<(&str, &str)> {
     let mut ans: Option<(&str, &str)> = line.split_once(":");
     if let Some(val) = &mut ans {
+        val.0 = val.0.trim();
         val.1 = val.1.trim();
     }
     ans
