@@ -74,7 +74,11 @@ fn main() {
 
 /// "key: value" -> Some(("key", "value")), trimmed, borrowed from `line`. No lifetimes needed here. Why?
 fn split_kv(line: &str) -> Option<(&str, &str)> {
-    todo!()
+    let mut ans: Option<(&str, &str)> = line.split_once(":");
+    if let Some(val) = &mut ans {
+        val.1 = val.1.trim();
+    }
+    ans
 }
 
 /// Holds words borrowed from some text.
