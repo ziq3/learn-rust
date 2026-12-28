@@ -84,7 +84,10 @@ impl Account {
     }
     /// Add to balance AND push "<name>+<amount>" into the shared ledger.
     fn deposit(&mut self, amount: i64) {
-        todo!()
+        self.balance += amount;
+        self.ledger
+            .borrow_mut()
+            .push(format!("{}+{}", self.name, amount));
     }
 }
 
