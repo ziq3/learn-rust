@@ -52,7 +52,17 @@ fn main() {
 
 /// Sum a Box-based list recursively. Hint: match on `list`, `Cons(v, rest)`.
 fn sum(list: &List) -> i32 {
-    todo!()
+    let mut iter = list;
+    let mut sum = 0;
+    loop {
+        match iter {
+            Nil => return sum,
+            Cons(v, rest) => {
+                sum += v;
+                iter = rest;
+            }
+        }
+    }
 }
 
 type Ledger = Rc<RefCell<Vec<String>>>;
