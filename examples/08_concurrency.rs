@@ -64,12 +64,32 @@ fn main() {
 /// Hints: `xs.chunks(size)`, `size = xs.len().div_ceil(chunks).max(1)`.
 fn parallel_sum(xs: &[u64], chunks: usize) -> u64 {
     todo!()
+    /*
+    let mut sum: u64 = 0;
+    for chunk in xs.chunks(usize) {
+        for i in chunk {
+            sum += chunk[i]
+        }
+    }
+    */
 }
 
 /// Spawn `n` threads; each pushes its index into a shared Vec. Return the Vec sorted.
 /// Hint: Arc<Mutex<Vec<usize>>>; after joining, lock and clone, or `Arc::try_unwrap`.
 fn collect_ids(n: usize) -> Vec<usize> {
-    todo!()
+    let a: Arc<Mutex<Vec<usize>>> = Arc::new(Mutex::new(Vec::new()));
+    let mut handles = vec![];
+    for i in 0..n {
+        let b = Arc::clone(&a);
+        handles.push(thread::spawn(move || b.lock().unwrap().push(i)))
+    }
+    for handle in handles {
+        handle.join().unwrap();
+    }
+
+    let mut res = a.lock().unwrap().clone();
+    res.sort();
+    res
 }
 
 #[cfg(test)]
