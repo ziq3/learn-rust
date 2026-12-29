@@ -63,15 +63,15 @@ fn main() {
 /// Split `xs` into `chunks` pieces and sum each piece on its own thread (thread::scope).
 /// Hints: `xs.chunks(size)`, `size = xs.len().div_ceil(chunks).max(1)`.
 fn parallel_sum(xs: &[u64], chunks: usize) -> u64 {
-    todo!()
-    /*
-    let mut sum: u64 = 0;
-    for chunk in xs.chunks(usize) {
-        for i in chunk {
-            sum += chunk[i]
+    let sum = Arc::new(Mutex::new(0));
+    thread::scope(|s| {
+        let size = xs.len().div_ceil(chunks).max(1);
+        for chunk in xs.chunks(size) {
+            let sum2 = sum.clone();
+            *sum2.lock().unwrap() += chunk.iter().sum::<u64>();
         }
-    }
-    */
+    });
+    *sum.lock().unwrap()
 }
 
 /// Spawn `n` threads; each pushes its index into a shared Vec. Return the Vec sorted.
