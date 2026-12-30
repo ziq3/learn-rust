@@ -61,12 +61,23 @@ async fn main() {
 /// Run every (id, ms) job CONCURRENTLY and return results in input order.
 /// Total time should be about max(ms), not the sum. Hint: spawn all first, then await the handles in order.
 async fn fetch_all(jobs: Vec<(u32, u64)>) -> Vec<String> {
-    todo!()
+    let mut handles = vec![];
+    let mut res = vec![];
+    for job in jobs {
+        let handle = tokio::spawn(fetch(job.0, job.1));
+        handles.push(handle)
+    }
+    for handle in handles {
+        res.push(handle.await.unwrap());
+    }
+    res
 }
 
 /// Some(result) if the fetch finishes within `limit_ms`, else None. Hint: `tokio::time::timeout`.
 async fn fetch_with_timeout(id: u32, ms: u64, limit_ms: u64) -> Option<String> {
-    todo!()
+    let handle = tokio::time::timeout(Duration::from_millis(limit_ms), fetch(id, ms));
+    let res = handle.await;
+    res.ok()
 }
 
 #[cfg(test)]
