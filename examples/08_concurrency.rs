@@ -68,7 +68,7 @@ fn parallel_sum(xs: &[u64], chunks: usize) -> u64 {
         let size = xs.len().div_ceil(chunks).max(1);
         for chunk in xs.chunks(size) {
             let sum2 = sum.clone();
-            *sum2.lock().unwrap() += chunk.iter().sum::<u64>();
+            s.spawn(move || *sum2.lock().unwrap() += chunk.iter().sum::<u64>());
         }
     });
     *sum.lock().unwrap()
